@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-bg: #F8FAFC;
+    --sidebar-bg: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --border-color: #E2E8F0;
+  }
+
+  .dark {
+    --app-bg: #0C0E14;
+    --sidebar-bg: #11141D;
+    --card-bg: #161A26;
+    --border-color: #1F2433;
+  }
+
+  * {
+    border-color: inherit;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* GSAP Animated classes */
+.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background: rgba(22, 26, 38, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hardware-Accelerated 60fps Sidebar & Layout Transitions */
+.sidebar-gpu-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: width, max-width, transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.topbar-gpu-transition {
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: left;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.main-gpu-transition {
+  transition: padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: padding-left;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Print Media Styles for Clean Digital Receipt Printing */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Swipe Button Shimmer Animation */
+@keyframes swipe-button-text {
+  0% {
+    background-position: calc(var(--swipe-button-text-width, 130px) * -1) 0;
+  }
+  100% {
+    background-position: var(--swipe-button-text-width, 130px) 0;
+  }
+}
+
+.animate-swipe-button-text {
+  animation: swipe-button-text 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
